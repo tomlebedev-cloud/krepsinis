@@ -5,7 +5,7 @@
 // to show how the price moved and to warn when it moves against the model.
 const BOOK_ODDS = {
   source: "TopSport",
-  taken: "2026-11-17",
+  taken: "2026-12-01",
   games: {
     // round 4 (taken 2026-10-05)
     31: { ml: [1.42, 2.90] },  // Paris – LDLC ASVEL
@@ -115,6 +115,17 @@ const BOOK_ODDS = {
     127: { ml: [1.45, 2.80] }, // Anadolu Efes – LDLC ASVEL
     130: { ml: [1.87, 1.94] }, // Olympiacos – Real Madrid
     129: { ml: [1.45, 2.75] }, // Partizan – Besiktas
+    // round 15 (taken 2026-12-01)
+    142: { ml: [2.27, 1.64] }, // Anadolu Efes – Valencia
+    144: { ml: [1.31, 3.50] }, // Fenerbahce – Crvena Zvezda
+    141: { ml: [1.35, 3.25] }, // Hapoel TLV – Milan
+    143: { ml: [1.79, 2.03] }, // Bayern Munich – Paris
+    145: { ml: [1.26, 3.90] }, // Real Madrid – FC Barcelona
+    149: { ml: [1.63, 2.28] }, // Virtus Bologna – Partizan
+    148: { ml: [1.86, 1.95] }, // Baskonia – Maccabi
+    146: { ml: [3.10, 1.38] }, // Besiktas – Panathinaikos
+    147: { ml: [1.53, 2.50] }, // Zalgiris – Dubai
+    150: { ml: [1.06, 9.40] }, // Olympiacos – LDLC ASVEL
     // later rounds
     160: { ml: [1.50, 2.40] }, // round 16: Panathinaikos – Olympiacos
   },
