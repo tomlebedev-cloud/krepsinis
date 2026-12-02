@@ -4,7 +4,7 @@
 // The game code is the number at the end of the game's address on the site (#game/11600).
 const BOOK_ODDS = {
   source: "TopSport",
-  taken: "2026-10-13",
+  taken: "2026-12-02",
   games: {
     // week 5 (taken 2026-10-13)
     11600: { ml: [2.75, 1.40] },  // Šiauliai – Rytas
@@ -12,6 +12,12 @@ const BOOK_ODDS = {
     11605: { ml: [3.00, 1.33] },  // Nevėžis – Lietkabelis
     11606: { ml: [1.55, 2.30] },  // Juventus – Gargždai
     11602: { ml: [1.01, 10.00] }, // Žalgiris – Tauragė
+    // week 11 (taken 2026-12-02)
+    11633: { ml: [1.85, 1.85] },  // Šiauliai – Neptūnas
+    11634: { ml: [1.65, 2.10] },  // Jonava – Tauragė
+    11635: { ml: [1.90, 1.80] },  // Juventus – Lietkabelis
+    11636: { ml: [1.10, 6.00] },  // Žalgiris – Rytas
+    11637: { ml: [1.30, 3.00] },  // Gargždai – Nevėžis
     // later
     11614: { ml: [4.00, 1.22] },  // week 8: Rytas – Žalgiris
   },
