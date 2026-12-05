@@ -385,12 +385,14 @@ def market():
     root = Path(__file__).parent
     data = (root / "js" / "data.js").read_text(encoding="utf-8")
     games = json.loads(re.search(r"^const GAMES = (.*);$", data, re.M).group(1))
-    price = re.compile(r"^\s*(\d+): \{ ml: \[([\d.]+), ([\d.]+)\]", re.M)
+    price = re.compile(r"^\s*(\d+): \{ ml: \[([\d.]+), ([\d.]+)\](?:, open: \[([\d.]+), ([\d.]+)\])?", re.M)
     git = lambda *a: subprocess.run(["git", *a], cwd=root, capture_output=True, text=True, encoding="utf-8").stdout
     hist = {}
     for commit in git("log", "--reverse", "--format=%h", "--", "js/odds.js").split():
-        for code, h, a in price.findall(git("show", f"{commit}:js/odds.js")):
+        for code, h, a, oh, oa in price.findall(git("show", f"{commit}:./js/odds.js")):
             seen = hist.setdefault(int(code), [])
+            if not seen and oh:  # "open" = the first price seen, before this file had the game
+                seen.append((float(oh), float(oa)))
             if not seen or seen[-1] != (float(h), float(a)):
                 seen.append((float(h), float(a)))
     fair = lambda o: (1 / o[0]) / (1 / o[0] + 1 / o[1])
