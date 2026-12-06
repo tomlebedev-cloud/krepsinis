@@ -147,6 +147,11 @@ predictions worse on past seasons, because players often return. Measured with
 about 980 pages): the effect was 1.1–1.3 points in every season, but the overall gain is small and
 uneven (better in two seasons, worse in one), and that is with the real line-ups known.
 
+**Injury report.** `js/injuries.js` lists players reported out, typed in by hand from the official injury
+reports before each round (team -> player code -> note and the last date it applies to). The Betting and Ticket
+pages count them as not playing by default and mark them "reported out" in the line-ups; a tick you set yourself
+still wins, and "Reset" goes back to the report. The official API has no injury data, so this stays manual.
+
 **Pace.** Adding points to the predicted total for fast teams helps in the EuroLeague but did not here
 (`python backtest.py --pace`: total-points error 13.58 → 13.95, 13.67 → 13.69 and 13.41 → 13.38), so it is
 switched off (`model.PACE`). Counting recent games more than old ones did not help either.
@@ -182,6 +187,7 @@ js/app.js        pages, standings and stats
 js/betting.js    betting page: simulation, odds comparison, bet log
 js/ticket.js     ticket page: suggested bets and the reasons for them
 js/odds.js       bookmaker odds for the next round (edit by hand)
+js/injuries.js   players reported out (edit by hand)
 js/data.js       generated data — don't edit by hand
 update_data.py   builds js/data.js
 acb.py           reads acb.com pages (clubs, games, box scores, rosters, standings)

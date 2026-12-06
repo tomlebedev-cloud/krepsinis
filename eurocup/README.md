@@ -153,6 +153,11 @@ or keeps a backup.
 last season) are its key players. Every key player who doesn't play costs his team 1.5 points of margin.
 Players who left the club are counted out; everyone else you tick yourself from the injury news.
 
+**Injury report.** `js/injuries.js` lists players reported out, typed in by hand from the official injury
+reports before each round (team -> player code -> note and the last date it applies to). The Betting and Ticket
+pages count them as not playing by default and mark them "reported out" in the line-ups; a tick you set yourself
+still wins, and "Reset" goes back to the report. The official API has no injury data, so this stays manual.
+
 **Pace.** Predicted totals add 1.3 points per possession that the two teams play above the league average
 this season (possessions from team box scores, shrunk toward the league with 5 games' weight).
 
@@ -190,6 +195,7 @@ js/betting.js    betting page: simulation, odds comparison, bet log
 js/ticket.js     ticket page: suggested bets and the reasons for them
 js/plan.js       staking plan page: the round's slip and the staking-style chart
 js/odds.js       bookmaker odds for the next round (edit by hand)
+js/injuries.js   players reported out (edit by hand)
 js/data.js       generated data — don't edit by hand
 update_data.py   downloads EuroCup data from the EuroLeague API
 model.py         prediction model

@@ -156,6 +156,11 @@ Measured with `python backtest.py --absences` on 2023-24 to 2025-26: teams missi
 (log loss 0.534 → 0.535), probably because the clubs that also play in Europe rest players in LKL games
 they win anyway. Treat it as a small correction, not an edge.
 
+**Injury report.** `js/injuries.js` lists players reported out, typed in by hand from the official injury
+reports before each round (team -> player code -> note and the last date it applies to). The Betting and Ticket
+pages count them as not playing by default and mark them "reported out" in the line-ups; a tick you set yourself
+still wins, and "Reset" goes back to the report. The official API has no injury data, so this stays manual.
+
 **Pace.** Adding points to the predicted total for fast teams was tested (`python backtest.py --pace`) and
 is switched off: the effect had a different sign in different seasons.
 
@@ -195,6 +200,7 @@ js/app.js        pages, standings and stats
 js/betting.js    betting page: simulation, odds comparison, bet log
 js/ticket.js     ticket page: suggested bets and the reasons for them
 js/odds.js       bookmaker odds for the next games (edit by hand)
+js/injuries.js   players reported out (edit by hand)
 js/data.js       generated data — don't edit by hand
 update_data.py   builds js/data.js
 lkl.py           reads lkl.lt (clubs, games, box scores, players, standings)

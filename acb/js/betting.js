@@ -43,11 +43,19 @@ const playerName = {};
 TEAMS.forEach(t => t.players.forEach(p => { playerName[p.code] = p.name; }));
 const regulars = id => (typeof AVAILABILITY !== "undefined" && AVAILABILITY[id]) || [];
 
+// INJURIES (js/injuries.js, typed in by hand from the official injury reports): team -> { player code: { note, until } }.
+// A reported player counts as out by default up to "until" (YYYY-MM-DD, inclusive); your own tick still wins.
+const injuries = typeof INJURIES !== "undefined" ? INJURIES.teams || {} : {};
+function reported(g, code) {
+  const e = (injuries[g.home] || {})[code] || (injuries[g.away] || {})[code];
+  return e && (!e.until || g.date.slice(0, 10) <= e.until) ? e : null;
+}
+
 function isOut(g, p) {
   if (p[3]) return true; // left the club
   // Only your own ticks count. "Missed the latest game" (p[2]) is shown as a hint but not applied:
   // on past seasons assuming those players stay out made predictions worse (backtest.py --absences).
-  return lineups[g.code]?.[p[0]] ?? false;
+  return lineups[g.code]?.[p[0]] ?? !!reported(g, p[0]);
 }
 const keyOut = (g, team) => regulars(team).slice(0, ABS.keyPlayers).filter(p => isOut(g, p));
 
@@ -424,10 +432,11 @@ function fairOdds(p) { return p > 0 ? (1 / p).toFixed(2) : "–"; }
 function lineupList(g, team) {
   const regs = regulars(team);
   if (!regs.length) return `<p class="muted">${L("Not enough games yet.", "Dar per mažai rungtynių.")}</p>`;
-  return regs.map((p, i) => `<label class="lineup ${p[3] ? "muted" : ""} ${i < ABS.keyPlayers ? "key" : ""}">
+  return regs.map((p, i) => [p, i, reported(g, p[0])]).map(([p, i, r]) => `<label class="lineup ${p[3] ? "muted" : ""} ${i < ABS.keyPlayers ? "key" : ""}">
       <input type="checkbox" data-player="${p[0]}" ${isOut(g, p) ? "checked" : ""} ${p[3] ? "disabled" : ""}>
       <span>${i < ABS.keyPlayers ? "★ " : ""}${esc(playerName[p[0]] || p[0])}</span>
-      <small>${p[3] ? L("left club · ", "išėjo iš klubo · ") : p[2] ? L("missed last game · ", "praleido paskutines · ") : ""}${p[1].toFixed(1)} PIR</small>
+      <small>${p[3] ? L("left club · ", "išėjo iš klubo · ") : r ? `${L("reported out", "pranešta: nežais")}${r.note ? ` (${esc(r.note)})` : ""} · `
+        : p[2] ? L("missed last game · ", "praleido paskutines · ") : ""}${p[1].toFixed(1)} PIR</small>
     </label>`).join("");
 }
 
@@ -481,7 +490,8 @@ function modelBox(g) {
       · ${L("fair total", "teisingas totalas")} <b>${fairTot}</b>${shift}</p>
     ${marketLine(g, pHome)}
     ${outs ? `<p class="note out-line">${L("Key players out", "Nežais pagrindiniai žaidėjai")}: ${outs}</p>` : ""}
-    <details class="lines" data-details="lineup"><summary>${L("Line-ups: tick players who won't play", "Sudėtys: pažymėkite nežaisiančius žaidėjus")}</summary>
+    <details class="lines" data-details="lineup"><summary>${L("Line-ups: tick players who won't play", "Sudėtys: pažymėkite nežaisiančius žaidėjus")}${typeof INJURIES !== "undefined" && INJURIES.taken
+      ? ` <small class="muted">· ${L("injury report", "traumų ataskaita")} ${esc(INJURIES.taken)}</small>` : ""}</summary>
       <div class="grid-2">
         <div><div class="round-title">${esc(h.name)}</div>${lineupList(g, g.home)}</div>
         <div><div class="round-title">${esc(a.name)}</div>${lineupList(g, g.away)}</div>

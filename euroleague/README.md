@@ -138,6 +138,11 @@ into `.cache/history/`), each season predicted with the effect measured on the o
 points in every season, but the overall gain is small (winners right 66.6% → 66.8%), and that is with the
 real line-ups known. Summing every missing player's PIR worked worse than counting key players.
 
+**Injury report.** `js/injuries.js` lists players reported out, typed in by hand from the official injury
+reports before each round (team -> player code -> note and the last date it applies to). The Betting and Ticket
+pages count them as not playing by default and mark them "reported out" in the line-ups; a tick you set yourself
+still wins, and "Reset" goes back to the report. The official API has no injury data, so this stays manual.
+
 **Pace.** Predicted totals add 1.3 points per possession that the two teams play above the league
 average this season (possessions from team box scores, shrunk toward the league with 5 games' weight).
 `python backtest.py --pace`: total-points error 12.69 → 12.66, 12.99 → 12.79 and 14.09 → 13.99 on 2023-24,
@@ -211,6 +216,7 @@ js/betting.js    betting page: simulation, odds comparison, bet log
 js/ticket.js     ticket page: suggested bets and the reasons for them
 js/plan.js       staking plan page: the round's slip and the staking-style chart
 js/odds.js       bookmaker odds for the next round (edit by hand)
+js/injuries.js   players reported out (edit by hand)
 js/data.js       generated data — don't edit by hand
 update_data.py   downloads data from the EuroLeague API
 model.py         prediction model
