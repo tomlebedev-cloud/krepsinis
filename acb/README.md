@@ -123,6 +123,11 @@ bookmaker's site; they fill in every game you haven't entered your own odds for,
 history. It starts empty: fill it in before each round (the game code is the number at the end of the
 game's address, e.g. `#game/105401`).
 
+**Price moves.** When a refreshed price keeps the first one seen (`open: [home, away]` in `js/odds.js`), the
+Betting page shows how it moved and warns when it moves 4+ points away from a side the model rates 10+ points
+above the bookmaker, with a link to search the news; the Ticket page repeats the warning on that pick. The
+thresholds are the Euroleague Hub's and have not been measured on this league.
+
 **Odds template.** "Copy template" gives a plain-text form with every game of the round
 (`Win: home away`, `Hcp: line home away`, `Tot: line over under`); fill in the bookmaker's odds and paste it
 back with "Apply" (or paste it into a chat).

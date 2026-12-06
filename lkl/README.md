@@ -133,6 +133,11 @@ bookmaker's site (TopSport); they fill in every game you haven't entered your ow
 the odds history. Update it before each week (the game code is the number at the end of the game's
 address, e.g. `#game/11600`).
 
+**Price moves.** When a refreshed price keeps the first one seen (`open: [home, away]` in `js/odds.js`), the
+Betting page shows how it moved and warns when it moves 4+ points away from a side the model rates 10+ points
+above the bookmaker, with a link to search the news; the Ticket page repeats the warning on that pick. The
+thresholds are the Euroleague Hub's and have not been measured on this league.
+
 **Odds template.** "Copy template" gives a plain-text form with every game of the week
 (`Win: home away`, `Hcp: line home away`, `Tot: line over under`); fill in the bookmaker's odds and paste it
 back with "Apply" (or paste it into a chat).
