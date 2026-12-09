@@ -4,9 +4,19 @@
 // after it the entry is ignored, so short absences don't linger. The player code is the one in the player's
 // address on the site (#player/...). Only a team's three most productive regulars change the prediction.
 const INJURIES = {
-  source: "EuroLeague injury report / Eurohoops",
-  taken: "2026-12-06",
+  source: "EuroLeague injury report / Eurohoops; round 16: BasketGuru, Euro Fantasy Hoops",
+  taken: "2026-12-09",
   teams: {
+    ASV: {
+      "015163": { note: "doubtful, travelled to the US", until: "2026-12-11" },  // Patty Mills
+    },
+    BAR: {
+      "009862": { note: "ankle sprain, about six weeks", until: "2027-01-15" },  // Kevin Punter
+      "011199": { note: "right knee, 3-4 months from 2026-11-22", until: "2027-03-15" },  // Josh Nebo
+    },
+    BAS: {
+      "011284": { note: "left thigh", until: "2026-12-11" },  // Kenneth Faried
+    },
     BES: {
       "013383": { note: "ACL, Round 13", until: "2027-06-30" },  // Wenyen Gabriel
     },
