@@ -1,12 +1,9 @@
 name: Update LKL data
 
 on:
-  schedule:
-    # Quick checks around game time: LKL games end between about 18:00 and 23:30 in Lithuania, so every
-    # half hour from 15:00 to 21:59 UTC. They only do a full update when a game has finished since the last one.
-    - cron: "13,43 15-21 * * *"
-    # Full update every morning (rosters, schedule changes), whether or not games were played.
-    - cron: "23 5 * * *"
+  # No schedule: since 2026-12-07 lkl.lt answers GitHub's servers with "403 Forbidden". The data is
+  # updated from the Mac instead (lkl/local_update.sh, run by launchd). This workflow stays for manual
+  # runs, in case lkl.lt lets GitHub back in.
   workflow_dispatch: # allows running it manually from the Actions tab
     inputs:
       quick:

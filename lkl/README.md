@@ -59,21 +59,24 @@ Requires Python 3 (standard library only, nothing to install).
 
 ### Automatic daily update
 
-On GitHub, the workflow in `.github/workflows/update-data.yml` keeps `js/data.js` current and the website
-(GitHub Pages) redeploys by itself after every change:
+Since 2026-12-07 lkl.lt answers GitHub's servers with "403 Forbidden", so the data is updated from a Mac
+instead: `local_update.sh`, run by launchd, works in its own clone of the repository
+(`~/Library/Application Support/EUROLEAGUE-HUB-LKL`), so it never touches the copy you edit. It commits and
+pushes `js/data.js` only when the real data changed, and the website (GitHub Pages) redeploys by itself.
 
-- **After games:** every half hour from 15:00 to 22:00 UTC it runs `update_data.py --if-new`, which reads
-  the results list to see whether a game has finished since the last update and only then does the full
-  update.
-- **Every morning** (05:23 UTC) it runs a full update, which also picks up schedule changes.
+- **After games:** every half hour from 17:13 to 00:43 (Mac time) it runs `update_data.py --if-new`, which
+  reads the results list to see whether a game has finished since the last update and only then does the
+  full update.
+- **Every morning** (07:23) it runs a full update, which also picks up schedule changes.
 
-GitHub starts scheduled jobs late when it is busy (sometimes by hours), so results can take a while to
-appear. To update right away: **Actions → Update LKL data → Run workflow**.
+If the Mac is asleep or off at those times, launchd runs the job once when it wakes up. To update right
+away, run `lkl/local_update.sh full`. Set it up on a Mac with `lkl/local_update.sh install`, remove it with
+`lkl/local_update.sh uninstall`; the log is `~/Library/Logs/krepsinis-lkl-update.log`.
+
+The GitHub workflow `.github/workflows/lkl.yml` is kept for manual runs only (**Actions → Update LKL data
+→ Run workflow**), in case lkl.lt lets GitHub back in.
 
 Live site: https://tomlebedev-cloud.github.io/lkl/
-
-Note: GitHub pauses scheduled workflows in repositories with no activity for 60 days (e.g. in the
-summer off-season). If that happens, re-enable it from the Actions tab.
 
 ## How predictions work
 
@@ -203,6 +206,7 @@ js/odds.js       bookmaker odds for the next games (edit by hand)
 js/injuries.js   players reported out (edit by hand)
 js/data.js       generated data — don't edit by hand
 update_data.py   builds js/data.js
+local_update.sh  runs update_data.py from a Mac (launchd) and pushes the new data
 lkl.py           reads lkl.lt (clubs, games, box scores, players, standings)
 model.py         prediction model
 backtest.py      measures prediction accuracy on past seasons
